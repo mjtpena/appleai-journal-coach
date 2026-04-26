@@ -50,6 +50,17 @@
                ReferencedContainer = "container:MindJournalAI.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "85481E3BD63A24B5D7BDDFDB"
+               BuildableName = "MindJournalAIUITests.xctest"
+               BlueprintName = "MindJournalAIUITests"
+               ReferencedContainer = "container:MindJournalAI.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

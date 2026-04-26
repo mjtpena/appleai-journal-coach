@@ -60,6 +60,19 @@ targets:
     dependencies:
       - target: MindJournalAI
 
+  MindJournalAIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: MindJournalAI/UITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.appleai.mindjournal.uitests
+        TEST_TARGET_NAME: MindJournalAI
+    dependencies:
+      - target: MindJournalAI
+
 schemes:
   MindJournalAI:
     build:
@@ -71,5 +84,6 @@ schemes:
       config: Debug
       targets:
         - MindJournalAITests
+        - MindJournalAIUITests
     archive:
       config: Release

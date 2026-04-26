@@ -3,6 +3,7 @@ import CoreData
 struct PersistenceController {
     static let shared: PersistenceController = {
         let isTest = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            || CommandLine.arguments.contains("--uitesting")
         return PersistenceController(inMemory: isTest)
     }()
 
