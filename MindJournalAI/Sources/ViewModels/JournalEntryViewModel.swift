@@ -1,5 +1,6 @@
 import Foundation
 import CoreData
+import UIKit
 
 @MainActor
 class JournalEntryViewModel: ObservableObject {
@@ -19,7 +20,7 @@ class JournalEntryViewModel: ObservableObject {
         guard canSubmit else { return }
         isLoading = true
         defer { isLoading = false }
-        let apiKey = UserDefaults.standard.string(forKey: "openAIKey") ?? ""
+        let apiKey = KeychainService.shared.load(forKey: "openAIKey") ?? ""
         let name = UserDefaults.standard.string(forKey: "userName") ?? "Friend"
         do {
             let response = try await AICoachService.shared.respond(
@@ -29,19 +30,20 @@ class JournalEntryViewModel: ObservableObject {
                 apiKey: apiKey
             )
             aiResponse = response
-            saveEntry(response: response)
+            try saveEntry(response: response)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
         } catch {
-            self.error = error.localizedDescription
+            self.error = "Mia couldn't respond right now. Please check your connection and API key."
         }
     }
 
-    private func saveEntry(response: String) {
+    private func saveEntry(response: String) throws {
         let entry = JournalEntry(context: context)
         entry.id = UUID()
         entry.date = Date()
         entry.content = content
         entry.moodScore = Int16(moodScore.rawValue)
         entry.aiResponse = response
-        try? context.save()
+        try context.save()
     }
 }

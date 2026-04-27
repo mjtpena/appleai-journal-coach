@@ -31,11 +31,11 @@ struct InsightsView: View {
                     if entries.isEmpty {
                         ContentUnavailableView(
                             "No entries yet",
-                            systemImage: "book",
+                            systemImage: "chart.line.uptrend.xyaxis",
                             description: Text("Start journaling to see your mood trends.")
                         )
                     } else {
-                        VStack(alignment: .leading) {
+                        VStack(alignment: .leading, spacing: 8) {
                             Text("Mood Trend (Last 30 days)").font(.headline)
                             Chart(moodData) { point in
                                 LineMark(
@@ -49,12 +49,44 @@ struct InsightsView: View {
                                     x: .value("Date", point.date),
                                     y: .value("Mood", point.score)
                                 )
-                                .foregroundStyle(Color(hex: "FF6B6B").opacity(0.1))
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [Color(hex: "FF6B6B").opacity(0.3), Color(hex: "FF6B6B").opacity(0.01)],
+                                        startPoint: .top, endPoint: .bottom
+                                    )
+                                )
+
+                                PointMark(
+                                    x: .value("Date", point.date),
+                                    y: .value("Mood", point.score)
+                                )
+                                .foregroundStyle(Color(hex: "FF6B6B"))
+                                .symbolSize(40)
                             }
                             .chartYScale(domain: 1...5)
-                            .frame(height: 200)
+                            .chartYAxis {
+                                AxisMarks(values: [1, 2, 3, 4, 5]) { val in
+                                    AxisGridLine()
+                                    AxisValueLabel {
+                                        if let v = val.as(Int.self),
+                                           let mood = MoodScore(rawValue: v) {
+                                            Text(mood.emoji).font(.caption2)
+                                        }
+                                    }
+                                }
+                            }
+                            .chartXAxis {
+                                AxisMarks(values: .stride(by: .day, count: 7)) { _ in
+                                    AxisGridLine()
+                                    AxisValueLabel(format: .dateTime.month().day())
+                                }
+                            }
+                            .frame(height: 220)
+                            .accessibilityLabel("Mood trend chart for the last 30 days")
                         }
-                        .padding().background(Color.gray.opacity(0.06)).cornerRadius(16)
+                        .padding()
+                        .background(Color.gray.opacity(0.06))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
 
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Your Stats").font(.headline)
@@ -66,6 +98,10 @@ struct InsightsView: View {
                                         format: "%.1f",
                                         Double(entries.map { Int($0.moodScore) }.reduce(0, +)) / Double(entries.count)
                                     )
+                                )
+                                StatCard(
+                                    label: "Best Mood",
+                                    value: MoodScore(rawValue: entries.map { Int($0.moodScore) }.max() ?? 3)?.emoji ?? "—"
                                 )
                             }
                         }
@@ -82,11 +118,15 @@ struct StatCard: View {
     let label: String
     let value: String
     var body: some View {
-        VStack {
+        VStack(spacing: 4) {
             Text(value).font(.title.bold())
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
-        .frame(maxWidth: .infinity).padding()
-        .background(Color.gray.opacity(0.06)).cornerRadius(12)
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(Color.gray.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(label): \(value)")
     }
 }

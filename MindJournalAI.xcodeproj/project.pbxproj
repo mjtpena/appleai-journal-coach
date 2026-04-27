@@ -10,6 +10,7 @@
 		062CE65C3FC724056097C3BA /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82D5C1629A407A5C38CCB4C4 /* HistoryView.swift */; };
 		0F0AC082BC8F67E9B97FA3CF /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1223BFB78CAA0147AF87F36E /* PersistenceController.swift */; };
 		1636A744E2549EC17051AC6D /* AICoachService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2B4219BAD3CFB1889457515 /* AICoachService.swift */; };
+		164F80DA8207F65E1F58986D /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B07A43CEBA450E3AE1C200F /* KeychainService.swift */; };
 		1A312B419E579720C4FC7761 /* JournalEntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060E4F69EF006052453B8EEB /* JournalEntryViewModel.swift */; };
 		1B7F8F66660FDB47202FF727 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 404C293D896F5814CDBF57DD /* RevenueCat */; };
 		26702FE70BE09BD97C17F891 /* MoodModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11A64D5C811D8FD2F679570 /* MoodModelTests.swift */; };
@@ -24,6 +25,8 @@
 		77A34D775EDAD56B386CB8F3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0373E37635669AA2C57952F8 /* SettingsView.swift */; };
 		7FEE0AFEEC37BF0A668D3FF8 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EA41665BBDF9F98921DD02 /* OnboardingView.swift */; };
 		A4B7782902489A0F194C14B3 /* NewEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E21CB347A49B8D34BF4510 /* NewEntryView.swift */; };
+		AD7E2093D94427FE0A87436F /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C472C5D0BAABC5ED99F972 /* NotificationService.swift */; };
+		B7F3F28A69284893543CD343 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E8DF9BF29B1521147A67C95D /* PrivacyInfo.xcprivacy */; };
 		B83A7DCF4A9AA1D94BFC08C6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66BB39123E672C875A1DD5CC /* HomeView.swift */; };
 		BF835D712FAD508E2E60CB0B /* MindJournalAI.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = D67491FD911225AECEB09750 /* MindJournalAI.xcdatamodeld */; };
 		E2207AD29ED4A91936BAD010 /* SubscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00981AD5741A71B2700D94A3 /* SubscriptionService.swift */; };
@@ -56,11 +59,13 @@
 		1223BFB78CAA0147AF87F36E /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
 		18FC45778692BF913149D24B /* MindJournalAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MindJournalAIApp.swift; sourceTree = "<group>"; };
 		1973BFBD3495DC0EBB8B5F7E /* MoodModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodModels.swift; sourceTree = "<group>"; };
+		19C472C5D0BAABC5ED99F972 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		1FA0D2FE78C0E3ED5CA4E05E /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		4A7ED32580638C7ECD255F23 /* MindJournalAITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MindJournalAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		55F42BAA8300F0011CCC09CB /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		562C2B590335917867381E79 /* MindJournalAI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MindJournalAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5710979DA93C30B5017505FF /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		5B07A43CEBA450E3AE1C200F /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		65EA41665BBDF9F98921DD02 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		66BB39123E672C875A1DD5CC /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		6DA18A628074415C10E0B20B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -73,6 +78,7 @@
 		DD844FD3584BF2D9D9909214 /* MindJournalAIUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MindJournalAIUITests.swift; sourceTree = "<group>"; };
 		E2B4219BAD3CFB1889457515 /* AICoachService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AICoachService.swift; sourceTree = "<group>"; };
 		E30ABB1F24B938CD3A253BA9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E8DF9BF29B1521147A67C95D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F11A64D5C811D8FD2F679570 /* MoodModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodModelTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -126,6 +132,7 @@
 			children = (
 				6DA18A628074415C10E0B20B /* Info.plist */,
 				18FC45778692BF913149D24B /* MindJournalAIApp.swift */,
+				E8DF9BF29B1521147A67C95D /* PrivacyInfo.xcprivacy */,
 				55F42BAA8300F0011CCC09CB /* RootView.swift */,
 			);
 			path = App;
@@ -252,6 +259,8 @@
 			isa = PBXGroup;
 			children = (
 				E2B4219BAD3CFB1889457515 /* AICoachService.swift */,
+				5B07A43CEBA450E3AE1C200F /* KeychainService.swift */,
+				19C472C5D0BAABC5ED99F972 /* NotificationService.swift */,
 				ACB54B65177D2580DDFB0973 /* SpeechService.swift */,
 				00981AD5741A71B2700D94A3 /* SubscriptionService.swift */,
 			);
@@ -330,7 +339,8 @@
 						TestTargetID = 9FB5D267E648D8C948111757;
 					};
 					9FB5D267E648D8C948111757 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 6564A59YJ2;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -364,6 +374,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6CCE53BA7199BAE222313AFA /* Assets.xcassets in Resources */,
+				B7F3F28A69284893543CD343 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -396,11 +407,13 @@
 				B83A7DCF4A9AA1D94BFC08C6 /* HomeView.swift in Sources */,
 				59AAEFD20F7CDC0DAC5833BC /* InsightsView.swift in Sources */,
 				1A312B419E579720C4FC7761 /* JournalEntryViewModel.swift in Sources */,
+				164F80DA8207F65E1F58986D /* KeychainService.swift in Sources */,
 				F7CCECFF9051054E5D557044 /* MainTabView.swift in Sources */,
 				BF835D712FAD508E2E60CB0B /* MindJournalAI.xcdatamodeld in Sources */,
 				41D60467AFF37A5CA7DC3C2A /* MindJournalAIApp.swift in Sources */,
 				66DAC79BC5F486DCD926F8F8 /* MoodModels.swift in Sources */,
 				A4B7782902489A0F194C14B3 /* NewEntryView.swift in Sources */,
+				AD7E2093D94427FE0A87436F /* NotificationService.swift in Sources */,
 				7FEE0AFEEC37BF0A668D3FF8 /* OnboardingView.swift in Sources */,
 				6A3ED9092BC84EB9E95F63EE /* PaywallView.swift in Sources */,
 				0F0AC082BC8F67E9B97FA3CF /* PersistenceController.swift in Sources */,
@@ -431,6 +444,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -505,15 +519,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 6564A59YJ2;
 				INFOPLIST_FILE = MindJournalAI/Sources/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appleai.mindjournal;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -525,6 +540,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -542,6 +558,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -559,6 +576,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -577,15 +595,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 6564A59YJ2;
 				INFOPLIST_FILE = MindJournalAI/Sources/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appleai.mindjournal;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;

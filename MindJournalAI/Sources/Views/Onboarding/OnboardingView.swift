@@ -19,20 +19,29 @@ struct OnboardingView: View {
                     VStack(spacing: 24) {
                         Spacer()
                         Text("🌱").font(.system(size: 80))
-                        Text("Hello there").font(.largeTitle.bold())
+                            .accessibilityHidden(true)
+                        Text("Hello there")
+                            .font(.largeTitle.bold())
+                            .accessibilityAddTraits(.isHeader)
                         Text("Let's build a journaling habit together")
-                            .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
                         Spacer()
                         Button("Get Started") { withAnimation { step = 1 } }
                             .buttonStyle(CoralButtonStyle())
                     }
                 case 1:
                     VStack(spacing: 20) {
-                        Text("What brings you here?").font(.title.bold())
+                        Text("What brings you here?")
+                            .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
                         ForEach(goals, id: \.self) { g in
                             Button(g) { withAnimation { step = 2 } }
-                                .frame(maxWidth: .infinity).padding()
-                                .background(Color.white).cornerRadius(12)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.white)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                                 .foregroundStyle(.primary)
                                 .shadow(color: .black.opacity(0.05), radius: 4)
                         }
@@ -40,17 +49,25 @@ struct OnboardingView: View {
                 default:
                     VStack(spacing: 24) {
                         Spacer()
-                        Text("What should we call you?").font(.title.bold())
+                        Text("What should we call you?")
+                            .font(.title.bold())
+                            .accessibilityAddTraits(.isHeader)
                         TextField("Your name", text: $localName)
-                            .font(.title2).multilineTextAlignment(.center)
-                            .padding().background(Color.white).cornerRadius(12)
+                            .font(.title2)
+                            .multilineTextAlignment(.center)
+                            .padding()
+                            .background(Color.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .accessibilityLabel("Enter your name")
                         Spacer()
                         Button("Continue") {
                             userName = localName
                             done = true
                             showPaywall = true
+                            NotificationService.requestPermissionAndSchedule()
                         }
-                        .buttonStyle(CoralButtonStyle()).disabled(localName.isEmpty)
+                        .buttonStyle(CoralButtonStyle())
+                        .disabled(localName.isEmpty)
                     }
                 }
             }
@@ -63,10 +80,14 @@ struct OnboardingView: View {
 struct CoralButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline).foregroundStyle(.white)
-            .frame(maxWidth: .infinity).padding()
-            .background(Color(hex: "FF6B6B")).cornerRadius(14)
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color(hex: "FF6B6B"))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(response: 0.2, dampingFraction: 0.8), value: configuration.isPressed)
     }
 }
 

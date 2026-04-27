@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage("userName") private var name = ""
-    @AppStorage("openAIKey") private var apiKey = ""
+    @State private var apiKey = KeychainService.shared.load(forKey: "openAIKey") ?? ""
     @EnvironmentObject private var sub: SubscriptionService
 
     var body: some View {
@@ -12,13 +12,28 @@ struct SettingsView: View {
                     HStack {
                         Text("Name")
                         Spacer()
-                        TextField("Name", text: $name).multilineTextAlignment(.trailing)
+                        TextField("Name", text: $name)
+                            .multilineTextAlignment(.trailing)
+                            .accessibilityLabel("Your name")
                     }
                 }
 
-                Section("API") {
+                Section {
                     SecureField("OpenAI API Key", text: $apiKey)
-                    Text("Required for AI responses. Get yours at platform.openai.com")
+                        .accessibilityLabel("OpenAI API Key")
+                        .onChange(of: apiKey) { _, new in
+                            if new.isEmpty {
+                                KeychainService.shared.delete(forKey: "openAIKey")
+                            } else {
+                                KeychainService.shared.save(new, forKey: "openAIKey")
+                            }
+                        }
+                    Text("Required for Mia's AI responses. Get yours at platform.openai.com")
+                        .font(.caption).foregroundStyle(.secondary)
+                } header: {
+                    Text("API")
+                } footer: {
+                    Label("Stored securely in the device Keychain", systemImage: "lock.fill")
                         .font(.caption).foregroundStyle(.secondary)
                 }
 
@@ -32,6 +47,21 @@ struct SettingsView: View {
                         Task { try? await sub.restore() }
                     }
                     .foregroundStyle(Color(hex: "FF6B6B"))
+                }
+
+                Section("Privacy") {
+                    HStack(spacing: 12) {
+                        Image(systemName: "lock.shield.fill")
+                            .foregroundStyle(Color(hex: "FF6B6B"))
+                            .font(.title2)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Your data stays on device").font(.subheadline.bold())
+                            Text("Journal entries are stored locally and synced privately via iCloud.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 4)
                 }
 
                 Section("Legal") {
