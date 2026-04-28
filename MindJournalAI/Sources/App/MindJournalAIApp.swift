@@ -7,7 +7,10 @@ struct MindJournalAIApp: App {
     let persistence = PersistenceController.shared
 
     init() {
-        Purchases.configure(withAPIKey: "appl_placeholder_revenuecat_key")
+        if let key = Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String,
+           !key.isEmpty, !key.hasPrefix("REPLACE_WITH") {
+            Purchases.configure(withAPIKey: key)
+        }
         migrateAPIKeyToKeychain()
     }
 
