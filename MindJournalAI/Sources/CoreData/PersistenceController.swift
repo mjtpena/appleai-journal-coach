@@ -14,10 +14,12 @@ struct PersistenceController {
         if inMemory {
             container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
         } else {
+            #if !targetEnvironment(simulator)
             if let desc = container.persistentStoreDescriptions.first {
                 desc.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(containerIdentifier: "iCloud.com.appleai.mindjournal")
                 desc.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
             }
+            #endif
         }
         container.loadPersistentStores { _, error in
             if let error {
